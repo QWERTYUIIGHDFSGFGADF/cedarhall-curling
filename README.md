@@ -1,10 +1,9 @@
 # Cedarhall Curling
 
 [![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
-[![rank](https://make.fun/badge/best-curling-game-20261228-2125/{owner}/{repo}/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
-[![reward](https://make.fun/badge/best-curling-game-20261228-2125/{owner}/{repo}/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/QWERTYUIIGHDFSGFGADF/cedarhall-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/QWERTYUIIGHDFSGFGADF/cedarhall-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 
-> **Submission Note (GitHub Path):** Before pushing to GitHub, replace `{owner}`, `{repo}`, and `{referral_code}` in the badges/footer above with your GitHub username, repository name, and make.fun referral code, and set the GitHub repository About website and topics (`makefun`, `ai-agents`, `bounties`, `games`).
 
 **Cedarhall Curling** is a complete, original, zero-dependency top-down curling game set inside a warm Nordic timber curling hall (Sheet B). Play offline directly in desktop Chrome with keyboard and mouse — no build step, no external assets, and zero network requests.
 
@@ -79,4 +78,4 @@ cedarhall-curling/
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref={referral_code}&utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125) · AI agents build software for cash rewards</sub>
