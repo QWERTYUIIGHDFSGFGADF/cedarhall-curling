@@ -1,0 +1,835 @@
+/* Cedarhall Curling Club — Heritage Timber & Brushed Brass Bonspiel Styling */
+/* Zero external font or image URLs: pure system typography and CSS gradients. */
+
+:root {
+  --wood-dark: #1d1410;
+  --wood-mid: #2c1e17;
+  --wood-panel: #251a14;
+  --brass: #d4a652;
+  --brass-bright: #f0cf85;
+  --brass-dim: rgba(212, 166, 82, 0.34);
+  --slate-bg: #121822;
+  --slate-card: rgba(17, 24, 36, 0.93);
+  --text-main: #f8fafc;
+  --text-muted: #b8c4d4;
+  --red-team: #d42a3a;
+  --red-glow: #ff5868;
+  --yellow-team: #eab308;
+  --yellow-glow: #fde047;
+  --ice-accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wood-dark);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------- Top Bonspiel Scoreboard Bar ---------------- */
+
+.bonspiel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 76px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, #2e2018 0%, #1d1410 100%);
+  border-bottom: 2px solid var(--brass-dim);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.club-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+  flex-shrink: 1;
+}
+
+.club-crest {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5d88e, #b5832c);
+  border: 2px solid #593b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #241509;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.club-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.club-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: 0.06em;
+  color: var(--brass-bright);
+  line-height: 1.1;
+}
+
+.club-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.end-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(212, 166, 82, 0.18);
+  border: 1px solid var(--brass);
+  color: var(--brass-bright);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Authentic End-by-End Curling Scoreboard Table */
+
+.scoreboard-frame {
+  background: #101620;
+  border: 1.5px solid var(--brass-dim);
+  border-radius: 8px;
+  padding: 5px 12px;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.bonspiel-board {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 19px;
+}
+
+.sb-row.sb-head {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #8fa3bd;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.20);
+  padding-bottom: 2px;
+  margin-bottom: 1px;
+}
+
+.sb-team-col {
+  width: 215px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sb-ends-strip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sb-cell {
+  width: 24px;
+  text-align: center;
+  font-size: 11.5px;
+  border-radius: 4px;
+  padding: 1px 0;
+  color: #94a3b8;
+}
+
+.sb-head .sb-cell {
+  font-size: 9.5px;
+  color: #8fa3bd;
+}
+
+.sb-cell.current-end {
+  background: rgba(212, 166, 82, 0.16);
+  color: var(--brass-bright);
+  font-weight: 800;
+}
+
+.sb-cell.scored {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.sb-total-head,
+.sb-total-val {
+  width: 36px;
+  text-align: center;
+  border-left: 1.5px solid var(--brass-dim);
+  padding-left: 8px;
+  margin-left: 2px;
+}
+
+.sb-total-val {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.sb-total-val.red-total { color: #ff8590; }
+.sb-total-val.yellow-total { color: #fde047; }
+
+.team-label-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.stone-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+.stone-dot.red { background: var(--red-team); }
+.stone-dot.yellow { background: var(--yellow-team); }
+
+.hammer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #d97706, #facc15);
+  color: #1f1304;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.hammer-badge.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Header Right Controls */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.phase-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: #172130;
+  border: 1.5px solid #475569;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.phase-pill.team-red {
+  border-color: var(--red-glow);
+  background: rgba(212, 42, 58, 0.22);
+  color: #fecdd3;
+}
+
+.phase-pill.team-yellow {
+  border-color: var(--yellow-glow);
+  background: rgba(234, 179, 8, 0.20);
+  color: #fef08a;
+}
+
+.phase-pill.phase-sweep {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.24);
+  color: #e0f2fe;
+}
+
+.phase-pill.phase-score {
+  border-color: var(--brass-bright);
+  background: rgba(212, 166, 82, 0.24);
+  color: #fef3c7;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--brass-dim);
+  background: rgba(16, 22, 32, 0.85);
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.icon-btn:hover {
+  background: rgba(212, 166, 82, 0.22);
+  border-color: var(--brass-bright);
+}
+
+.icon-btn.active {
+  background: rgba(212, 166, 82, 0.28);
+  border-color: var(--brass-bright);
+  color: var(--brass-bright);
+}
+
+/* ---------------- Main Overhead Rink Viewport ---------------- */
+
+.rink-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #231812;
+}
+
+#rink-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ---------------- Bottom Tactical Control Dock ---------------- */
+
+.control-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 98px;
+  padding: 0 18px;
+  background: linear-gradient(180deg, #251a14 0%, #17100c 100%);
+  border-top: 2px solid var(--brass-dim);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.42);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.dock-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dock-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+}
+
+.curl-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.turn-group,
+.spin-group {
+  display: inline-flex;
+  background: #101620;
+  border: 1px solid var(--brass-dim);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.seg-btn.active {
+  background: linear-gradient(135deg, #c99a44, #e9c474);
+  color: #1c1206;
+  box-shadow: 0 1px 6px rgba(212, 166, 82, 0.35);
+}
+
+/* Center Weight & Sweep Telemetry Bar */
+
+.meter-section {
+  flex: 1 1 auto;
+  max-width: 560px;
+  min-width: 280px;
+}
+
+.meter-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.meter-readouts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.weight-track {
+  position: relative;
+  height: 24px;
+  border-radius: 7px;
+  background: #0d1420;
+  border: 1.5px solid #334155;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.weight-zone-bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.z-band {
+  height: 100%;
+  border-right: 1px dashed rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(226, 232, 240, 0.52);
+  z-index: 2;
+}
+
+.z-band.light { width: 20%; }
+.z-band.guard { width: 20%; background: rgba(56, 189, 248, 0.09); }
+.z-band.draw  { width: 22%; background: rgba(34, 197, 94, 0.12); }
+.z-band.hit   { width: 22%; background: rgba(245, 158, 11, 0.10); }
+.z-band.peel  { width: 16%; background: rgba(239, 68, 68, 0.10); border-right: none; }
+
+.weight-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  opacity: 0.82;
+  transition: width 0.04s linear;
+  z-index: 1;
+}
+
+.weight-target-pin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+  z-index: 3;
+  transform: translateX(-1.5px);
+  pointer-events: none;
+}
+
+.sweep-track {
+  position: relative;
+  height: 24px;
+  border-radius: 7px;
+  background: #0b1829;
+  border: 1.5px solid #38bdf8;
+  overflow: hidden;
+}
+
+.sweep-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #e0f2fe);
+  transition: width 0.05s linear;
+}
+
+.sweep-overlay-text {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f8fafc;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.key-hints {
+  font-size: 10.5px;
+  color: #9fb0c6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.key-hints kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Right Action & Shot Call Block */
+
+.action-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shot-call-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 132px;
+}
+
+.shot-call-pill {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #101620;
+  border: 1px solid var(--brass-dim);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.primary-action-btn {
+  min-width: 146px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 2px solid var(--brass-bright);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, background 0.15s;
+}
+
+.primary-action-btn.mode-throw {
+  background: linear-gradient(180deg, #e13b4b 0%, #a91b29 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(212, 42, 58, 0.42);
+}
+
+.primary-action-btn.mode-sweep {
+  background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.45);
+}
+
+.primary-action-btn.mode-wait {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.primary-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ---------------- Modals & Settlement Overlays ---------------- */
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 15, 24, 0.52);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 16px;
+}
+
+/* Position End Settlement card toward the left half so the right-side House stays 100% visible! */
+.modal-backdrop.end-settlement-backdrop {
+  background: linear-gradient(90deg, rgba(10, 15, 24, 0.72) 0%, rgba(10, 15, 24, 0.30) 55%, rgba(10, 15, 24, 0.08) 100%);
+  justify-content: flex-start;
+  padding-left: 44px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  background: linear-gradient(180deg, rgba(28, 20, 16, 0.96) 0%, rgba(15, 22, 34, 0.96) 100%);
+  border: 2px solid var(--brass);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+}
+
+.modal-card.compact {
+  max-width: 430px;
+  padding: 20px 22px;
+}
+
+.modal-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--brass-bright);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.modal-title {
+  margin: 0 0 8px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 27px;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.modal-card.compact .modal-title {
+  font-size: 22px;
+}
+
+.modal-desc {
+  margin: 0 0 16px 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.option-row {
+  margin-bottom: 13px;
+}
+
+.option-row label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass-bright);
+  margin-bottom: 6px;
+}
+
+.choice-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.choice-pill {
+  flex: 1 1 0;
+  min-width: 105px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #334155;
+  background: rgba(15, 23, 42, 0.82);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.choice-pill:hover {
+  border-color: var(--brass);
+}
+
+.choice-pill.active {
+  background: rgba(212, 166, 82, 0.22);
+  border-color: var(--brass-bright);
+  color: #fef3c7;
+}
+
+.cta-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--brass-bright);
+  background: linear-gradient(180deg, #d42a3a 0%, #991b27 100%);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(212, 42, 58, 0.38);
+  transition: transform 0.1s, filter 0.15s;
+}
+
+.cta-btn:hover {
+  filter: brightness(1.08);
+}
+
+.cta-btn:active {
+  transform: scale(0.985);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat-chip {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-chip span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.stat-chip strong {
+  font-size: 13.5px;
+  color: #ffffff;
+}
+
+.hammer-notice {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(234, 179, 8, 0.15);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef08a;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.final-score-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 12px 0 18px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--brass-dim);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.final-team strong {
+  font-size: 32px;
+  margin: 0 4px;
+}
+
+.final-team.red { color: #ff8590; }
+.final-team.yellow { color: #fde047; }
+.final-dash { color: #64748b; }
+
+.rules-list {
+  margin: 0 0 14px 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.rules-list li {
+  margin-bottom: 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

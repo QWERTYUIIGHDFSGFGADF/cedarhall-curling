@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedarhall Curling — Winter Bonspiel</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Heritage Curling Club Scoreboard -->
+    <header class="bonspiel-header">
+      <div class="club-brand">
+        <div class="club-crest" aria-hidden="true">CC</div>
+        <div class="club-titles">
+          <div class="club-name">CEDARHALL CURLING</div>
+          <div class="club-sub">
+            <span id="hud-end-pill" class="end-badge">END 1 / 4</span>
+            <span>SHEET B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scoreboard-frame" aria-label="Bonspiel End-by-End Scoreboard">
+        <div class="bonspiel-board">
+          <div class="sb-row sb-head">
+            <div class="sb-team-col">TEAM &amp; HAMMER</div>
+            <div id="scoreboard-ends-head" class="sb-ends-strip"></div>
+            <div class="sb-total-head">TOT</div>
+          </div>
+          <div class="sb-row">
+            <div class="sb-team-col">
+              <span class="team-label-wrap">
+                <span class="stone-dot red"></span>
+                <span id="hud-red-name">RED · YOU</span>
+                <span id="hud-red-hammer" class="hammer-badge">🔨 HAMMER</span>
+              </span>
+            </div>
+            <div id="scoreboard-red-cells" class="sb-ends-strip"></div>
+            <div id="hud-red-total" class="sb-total-val red-total">0</div>
+          </div>
+          <div class="sb-row">
+            <div class="sb-team-col">
+              <span class="team-label-wrap">
+                <span class="stone-dot yellow"></span>
+                <span id="hud-yellow-name">YELLOW · SKIP INGRID</span>
+                <span id="hud-yellow-hammer" class="hammer-badge active">🔨 HAMMER</span>
+              </span>
+            </div>
+            <div id="scoreboard-yellow-cells" class="sb-ends-strip"></div>
+            <div id="hud-yellow-total" class="sb-total-val yellow-total">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="hud-phase-pill" class="phase-pill">READY ON SHEET B</div>
+        <button id="btn-loupe" class="icon-btn active" type="button" title="Toggle House Caliper Loupe (H)">◎</button>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Audio (M)">🔊</button>
+        <button id="btn-help" class="icon-btn" type="button" title="Curling Rules &amp; Controls">?</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Match Menu / Restart">↺</button>
+      </div>
+    </header>
+
+    <!-- Main Overhead Ice Sheet Canvas -->
+    <main id="rink-stage" class="rink-stage">
+      <canvas id="rink-canvas" aria-label="Cedarhall Curling top-down ice sheet"></canvas>
+
+      <!-- Title / Match Setup Modal -->
+      <section id="modal-title" class="modal-backdrop" aria-label="Match Setup">
+        <div class="modal-card">
+          <div class="modal-eyebrow">Cedarhall Curling Club · Sheet B</div>
+          <h1 class="modal-title">Cedarhall Curling</h1>
+          <p class="modal-desc">
+            Original overhead club curling with pebbled-ice curl physics, active broom sweeping trails, Free Guard Zone rules, Hammer strategy, and forward-simulated AI skips.
+          </p>
+
+          <div class="option-row">
+            <label>Match Mode</label>
+            <div id="opt-mode" class="choice-pills">
+              <button type="button" class="choice-pill active" data-mode="ai">Solo vs AI Skip</button>
+              <button type="button" class="choice-pill" data-mode="pvp">2P Local Pass &amp; Play</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label>AI Skip Tier</label>
+            <div id="opt-difficulty" class="choice-pills">
+              <button type="button" class="choice-pill" data-diff="club">Club (Callum)</button>
+              <button type="button" class="choice-pill active" data-diff="provincial">Provincial (Ingrid)</button>
+              <button type="button" class="choice-pill" data-diff="grandslam">Grand Slam (Henrik)</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label>Bonspiel Length</label>
+            <div id="opt-preset" class="choice-pills">
+              <button type="button" class="choice-pill active" data-preset="quick">4 Ends · 6 Rocks</button>
+              <button type="button" class="choice-pill" data-preset="classic">6 Ends · 6 Rocks</button>
+              <button type="button" class="choice-pill" data-preset="championship">8 Ends · 8 Rocks</button>
+            </div>
+          </div>
+
+          <button id="btn-start-match" type="button" class="cta-btn">STEP ONTO THE ICE</button>
+        </div>
+      </section>
+
+      <!-- End Settlement Card (left-aligned so the scored House remains clearly visible!) -->
+      <section id="modal-end" class="modal-backdrop end-settlement-backdrop hidden" aria-label="End Summary">
+        <div class="modal-card compact">
+          <div class="modal-eyebrow">Official End Tally</div>
+          <h2 id="end-modal-title" class="modal-title">RED SCORES 2 POINTS!</h2>
+          <p id="end-modal-sub" class="modal-desc">Red converted last-stone advantage cleanly.</p>
+          <div id="end-modal-details" class="stat-grid"></div>
+          <div id="end-modal-hammer" class="hammer-notice">YELLOW holds the Hammer for End 2.</div>
+          <button id="btn-next-end" type="button" class="cta-btn">START NEXT END</button>
+        </div>
+      </section>
+
+      <!-- Match Over Modal -->
+      <section id="modal-match" class="modal-backdrop hidden" aria-label="Final Match Result">
+        <div class="modal-card compact">
+          <div class="modal-eyebrow">Cedarhall Winter Bonspiel</div>
+          <h2 id="match-modal-title" class="modal-title">CEDARHALL BONSPIEL CHAMPION!</h2>
+          <div id="match-modal-score" class="final-score-banner"></div>
+          <div id="match-modal-stats" class="stat-grid"></div>
+          <button id="btn-play-again" type="button" class="cta-btn">PLAY NEW BONSPIEL</button>
+        </div>
+      </section>
+
+      <!-- Rules & Controls Help Modal -->
+      <section id="modal-help" class="modal-backdrop hidden" aria-label="Rules and Controls">
+        <div class="modal-card compact">
+          <div class="modal-eyebrow">Skip's Handbook</div>
+          <h2 class="modal-title">How to Play Curling</h2>
+          <ul class="rules-list">
+            <li><strong>Aim &amp; Curl:</strong> Move the mouse (or ↑/↓) to set your line. Press <strong>Q / E</strong> or <strong>Right-Click</strong> to switch Out-Turn (↺) vs In-Turn (↻) curl.</li>
+            <li><strong>Weight &amp; Throw:</strong> Hold <strong>Left-Click</strong> or <strong>Space</strong> to charge weight (Guard, Draw, Takeout, Peel) and release — or click/scroll the weight bar and press <strong>Enter</strong>.</li>
+            <li><strong>Sweep the Ice:</strong> While your stone slides, hold <strong>Space</strong> or hold/scrub <strong>Left-Click</strong> ahead of it. Sweeping reduces friction (extra carry) and straightens curl, leaving a glazed brush trail.</li>
+            <li><strong>Scoring &amp; Hammer:</strong> Only the team closest to the button scores — 1 point per stone closer than the opponent's best. The non-scoring team receives the <strong>Hammer</strong> (last stone) next end; blank ends retain Hammer.</li>
+            <li><strong>Official Rules:</strong> Stones must clear the Far Hog Line; during the first 4 rocks (5 in 8-rock ends), opponent Free Guard Zone guards cannot be removed.</li>
+          </ul>
+          <button id="btn-close-help" type="button" class="cta-btn">BACK TO ICE</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tactical Controls & Weight/Sweep Telemetry Dock -->
+    <footer class="control-dock">
+      <div class="dock-section">
+        <div class="dock-label">Curl Turn &amp; Spin (Q/E · R-Click)</div>
+        <div class="curl-controls">
+          <div class="turn-group">
+            <button id="btn-turn-ccw" type="button" class="seg-btn">↺ OUT-TURN</button>
+            <button id="btn-turn-cw" type="button" class="seg-btn active">↻ IN-TURN</button>
+          </div>
+          <div id="spin-level-group" class="spin-group">
+            <button type="button" class="seg-btn" data-spin="0.65">Soft</button>
+            <button type="button" class="seg-btn active" data-spin="1.0">Std</button>
+            <button type="button" class="seg-btn" data-spin="1.35">Heavy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dock-section meter-section">
+        <div class="meter-top-row">
+          <div id="meter-heading" class="dock-label">DELIVERY WEIGHT (HOLD SPACE / LEFT-CLICK TO THROW)</div>
+          <div class="meter-readouts">
+            <span id="weight-zone-label">DRAW</span>
+            <span id="weight-speed-readout">8.1 m/s</span>
+          </div>
+        </div>
+
+        <div id="weight-meter-wrap">
+          <div id="weight-bar-track" class="weight-track" title="Click or drag to dial exact weight">
+            <div id="weight-bar-fill" class="weight-fill"></div>
+            <div class="weight-zone-bands">
+              <div class="z-band light">LIGHT</div>
+              <div class="z-band guard">GUARD</div>
+              <div class="z-band draw">DRAW</div>
+              <div class="z-band hit">TAKEOUT</div>
+              <div class="z-band peel">PEEL</div>
+            </div>
+            <div id="weight-bar-target" class="weight-target-pin"></div>
+          </div>
+        </div>
+
+        <div id="sweep-meter-wrap" class="hidden">
+          <div class="sweep-track">
+            <div id="sweep-bar-fill" class="sweep-fill"></div>
+            <div id="sweep-status-readout" class="sweep-overlay-text">HOLD SPACE OR SCRUB MOUSE TO SWEEP</div>
+          </div>
+        </div>
+
+        <div class="key-hints">
+          Aim: <kbd>Mouse</kbd>/<kbd>↑↓</kbd> · Weight: <kbd>Wheel</kbd>/<kbd>←→</kbd> · Throw/Sweep: <kbd>Space</kbd>/<kbd>Click</kbd> · Fire: <kbd>Enter</kbd> · Loupe: <kbd>H</kbd>
+        </div>
+      </div>
+
+      <div class="action-section">
+        <div class="shot-call-box">
+          <div class="dock-label">Skip Call</div>
+          <div id="shot-call-badge" class="shot-call-pill">DRAW TO BUTTON</div>
+        </div>
+        <button id="btn-primary-action" type="button" class="primary-action-btn mode-throw">HOLD TO THROW</button>
+      </div>
+    </footer>
+  </div>
+
+  <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <!-- Scoreboard dynamic columns template wiring (classic scripts work seamlessly on file:// and HTTP) -->
+  <script defer src="./src/constants.js"></script>
+  <script defer src="./src/physics.js"></script>
+  <script defer src="./src/rules.js"></script>
+  <script defer src="./src/skip-ai.js"></script>
+  <script defer src="./src/audio.js"></script>
+  <script defer src="./src/ice-surface.js"></script>
+  <script defer src="./src/renderer.js"></script>
+  <script defer src="./src/hud.js"></script>
+  <script defer src="./src/input.js"></script>
+  <script defer src="./src/game-loop.js"></script>
+</body>
+</html>
